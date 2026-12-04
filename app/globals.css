@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+  Gre'nfit design tokens.
+  Every colour is taken from the logo artwork:
+  kraft field #BEA27D, "GRE'N" green #007E35, "FIT" blue #5172FF, tagline ink #302521.
+*/
+@theme {
+  --color-kraft: #bea27d;
+  --color-kraft-deep: #a3865f;
+  --color-kraft-soft: #e3d4bd;
+  --color-kraft-wash: #efe6d8;
+
+  --color-leaf: #007e35;
+  --color-leaf-deep: #005c27;
+  --color-leaf-soft: #dcebdf;
+
+  --color-fit: #5172ff;
+  --color-fit-ink: #2f4fe0; /* AA-safe blue for small text */
+
+  --color-forest: #0e3a27; /* deep green for dark sections, from the leaf hue */
+  --color-forest-soft: #18503a;
+  --color-leaf-wash: #edf4ee;
+
+  --color-ink: #302521;
+  --color-ink-soft: #5e524b;
+  --color-ink-mute: #85776d;
+
+  --color-paper: #ffffff;
+  --color-line: #ddd3c5;
+  --color-line-strong: #c4b6a2;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(48 37 33 / 0.04), 0 12px 32px -14px rgb(48 37 33 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(48 37 33 / 0.06), 0 28px 56px -22px rgb(48 37 33 / 0.32);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-ticker: ticker 48s linear infinite;
+  --animate-marquee: ticker 36s linear infinite;
+  @keyframes sheet-in {
+    from { transform: translateX(110%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translate(-50%, -46%) scale(0.97); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 100;
+    font-feature-settings: "kern", "liga";
+  }
+  a, button, input, select, textarea, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--color-leaf);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-fit);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Condensed display voice: the same family pushed to the logo's narrow, heavy width. */
+@utility display {
+  font-variation-settings: "wdth" 62;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+@utility semi-condensed {
+  font-variation-settings: "wdth" 80;
+}
+@utility container-site {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 2.5rem; }
+}
+@utility measure {
+  max-width: 62ch;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

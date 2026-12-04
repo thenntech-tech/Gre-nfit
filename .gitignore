@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+
+# local Claude Code / agent skill installs (not part of the website)
+.claude/
+.agents/
+skills-lock.json
