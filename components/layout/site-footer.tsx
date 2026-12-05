@@ -112,7 +112,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container-site relative pb-6">
-        <div className="flex flex-col gap-2 rounded-full bg-white/30 px-6 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-center gap-1.5 rounded-[1.5rem] bg-white/30 px-5 py-4 text-center text-sm leading-relaxed sm:flex-row sm:justify-between sm:rounded-full sm:px-6 sm:text-left">
           <p>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
