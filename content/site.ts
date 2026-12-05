@@ -53,6 +53,7 @@ export const nav = [
       { label: "Sugarcane bagasse", href: "/products/bagasse-tableware" },
     ],
   },
+  { label: "Gallery", href: "/gallery" },
   { label: "Design your bag", href: "/#design-your-bag" },
   { label: "Contact", href: "/contact" },
 ] as const;

@@ -67,7 +67,7 @@ export const products: Product[] = [
     features: ["Reinforced soft loop handle", "Carries loads up to 15 kg", "Ultrasonic edge sealing"],
     uses: ["Hypermarkets", "Department stores", "Boutiques"],
     drawing: "loop",
-    photo: "/images/products/catalogue/loop-handle-shopping-bags-v6.jpg",
+    photo: "/images/products/catalogue/loop-handle-shopping-bags-v8.jpg",
   },
   {
     slug: "d-cut-carry-bags",
@@ -81,7 +81,7 @@ export const products: Product[] = [
     features: ["Ergonomic D-punch handle", "Low-cost alternative to plastic", "Bottom and side gusset options"],
     uses: ["Fashion retail", "Pharmacies", "Trade events", "Grocery"],
     drawing: "dcut",
-    photo: "/images/products/catalogue/d-cut-carry-bags-v6.jpg",
+    photo: "/images/products/catalogue/d-cut-carry-bags-v8.jpg",
   },
   {
     slug: "3-compartment-meal-trays",
@@ -95,7 +95,7 @@ export const products: Product[] = [
     features: ["Three deep divided compartments", "Matching anti-leak lid available", "Oil and grease resistant up to 120 °C"],
     uses: ["Catering", "Canteens", "School lunches"],
     drawing: "tray",
-    photo: "/images/products/catalogue/3-compartment-meal-trays-v6.jpg",
+    photo: "/images/products/catalogue/3-compartment-meal-trays-v8.jpg",
   },
   {
     slug: "thermal-rolls-57mm",
@@ -109,7 +109,7 @@ export const products: Product[] = [
     features: ["Standard 57 mm EDC machine fit", "Dark, high-contrast barcode print", "BPA-free paper"],
     uses: ["Card terminals", "EDC machines", "Mobile printers"],
     drawing: "roll-57",
-    photo: "/images/products/catalogue/thermal-rolls-57mm-v6.jpg",
+    photo: "/images/products/catalogue/thermal-rolls-57mm-v8.jpg",
   },
   {
     slug: "3d-box-bags",
@@ -123,7 +123,7 @@ export const products: Product[] = [
     features: ["Self-standing 3D box construction", "Twin reinforced handles", "Sized for bakery and catering boxes"],
     uses: ["Bakeries", "Takeaway", "Bulk grocery"],
     drawing: "box",
-    photo: "/images/products/catalogue/3d-box-bags-v6.jpg",
+    photo: "/images/products/catalogue/3d-box-bags-v8.jpg",
   },
   {
     slug: "bagasse-plates-bowls",
@@ -137,7 +137,7 @@ export const products: Product[] = [
     features: ["Rigid edge that does not bend", "Microwave and hot-food safe", "7, 9, 10 and 12 inch sizes"],
     uses: ["Buffets", "Events", "Catering"],
     drawing: "plate",
-    photo: "/images/products/catalogue/bagasse-plates-bowls-v6.jpg",
+    photo: "/images/products/catalogue/bagasse-plates-bowls-v8.jpg",
   },
   {
     slug: "bagasse-clamshell-containers",
@@ -151,7 +151,7 @@ export const products: Product[] = [
     features: ["Bio-based and tree-free", "Microwave and freezer safe, −20 to 120 °C", "Leak-resistant locking hinge"],
     uses: ["Food delivery", "Takeaway", "Quick service"],
     drawing: "clamshell",
-    photo: "/images/products/catalogue/bagasse-clamshell-containers-v6.jpg",
+    photo: "/images/products/catalogue/bagasse-clamshell-containers-v8.jpg",
   },
   {
     slug: "w-cut-grocery-bags",
@@ -165,7 +165,7 @@ export const products: Product[] = [
     features: ["Vest-style W-cut handles", "Wide side gussets for volume", "Bulk replacement for single-use plastic"],
     uses: ["Supermarkets", "Fresh produce", "Grocery chains"],
     drawing: "wcut",
-    photo: "/images/products/catalogue/w-cut-grocery-bags-v6.jpg",
+    photo: "/images/products/catalogue/w-cut-grocery-bags-v8.jpg",
   },
   {
     slug: "thermal-rolls-80mm",
@@ -179,7 +179,7 @@ export const products: Product[] = [
     features: ["BPA- and BPS-free coated paper", "Crisp, high-contrast print", "Red warning stripe near the roll end"],
     uses: ["Supermarket checkouts", "Restaurants", "Retail chains"],
     drawing: "roll-80",
-    photo: "/images/products/catalogue/thermal-rolls-80mm-v6.jpg",
+    photo: "/images/products/catalogue/thermal-rolls-80mm-v8.jpg",
   },
   {
     slug: "laminated-gift-bags",
@@ -193,7 +193,7 @@ export const products: Product[] = [
     features: ["Full-colour photographic lamination", "Gloss or matte finish", "Reinforced stitched handles"],
     uses: ["Boutiques", "Jewellers", "Promotions"],
     drawing: "laminated",
-    photo: "/images/products/catalogue/laminated-gift-bags-v6.jpg",
+    photo: "/images/products/catalogue/laminated-gift-bags-v8.jpg",
   },
 ];
 

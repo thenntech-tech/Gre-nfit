@@ -8,6 +8,7 @@ const quickLinks = [
   { label: "About", href: "/about" },
   { label: "Design your bag", href: "/#design-your-bag" },
   { label: "Product catalogue", href: "/products" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Factory tour", href: "/#factory" },
   { label: "Contact and quotes", href: "/contact" },
 ];
