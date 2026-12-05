@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const DURATION = 5000;
+const DURATION = 3000;
 
 /**
  * Hero: a rounded kraft panel (the logo's own field) with the product photo in an
