@@ -40,7 +40,7 @@ export function Gallery() {
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-6">
         <LayoutGroup id="gallery-filter">
-          <div role="tablist" aria-label="Filter photographs" className="flex flex-wrap gap-1 rounded-full bg-kraft-wash p-1.5">
+          <div role="tablist" aria-label="Filter photographs" className="grid w-full grid-cols-2 gap-1 rounded-[1.5rem] bg-kraft-wash p-1.5 sm:flex sm:w-auto sm:flex-wrap sm:rounded-full">
             {galleryFilters.map((f) => {
               const active = filter === f.id;
               return (
@@ -50,9 +50,9 @@ export function Gallery() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={cn("relative rounded-full px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5", active ? "text-white" : "text-ink hover:text-leaf")}
+                  className={cn("relative rounded-[1.1rem] px-4 py-2.5 text-sm font-semibold transition-colors sm:rounded-full sm:px-5", active ? "text-white" : "text-ink hover:text-leaf")}
                 >
-                  {active ? <motion.span layoutId="gallery-pill" transition={{ duration: 0.45, ease }} className="absolute inset-0 rounded-full bg-forest" /> : null}
+                  {active ? <motion.span layoutId="gallery-pill" transition={{ duration: 0.45, ease }} className="absolute inset-0 rounded-[1.1rem] bg-forest sm:rounded-full" /> : null}
                   <span className="relative">
                     {f.label}
                     <span className={cn("tabular ml-1.5 text-xs", active ? "text-white/60" : "text-ink-mute")}>{pad(count(f.id))}</span>

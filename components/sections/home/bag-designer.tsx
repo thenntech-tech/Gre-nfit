@@ -70,12 +70,12 @@ function Segmented<T extends string | number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex max-w-full flex-wrap gap-1 rounded-[1.25rem] bg-kraft-wash p-1 sm:rounded-full">
+    <div className="grid w-full grid-cols-4 gap-1 rounded-[1.25rem] bg-kraft-wash p-1 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap sm:rounded-full">
       {options.map((o) => (
         <label
           key={String(o.value)}
           className={cn(
-            "relative cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fit",
+            "relative cursor-pointer whitespace-nowrap rounded-full px-1 py-2 text-center text-xs font-semibold transition-colors sm:px-4 sm:text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fit",
             value === o.value ? "text-white" : "text-ink hover:text-leaf",
           )}
         >
