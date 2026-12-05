@@ -171,6 +171,10 @@ function SizeToggle({ value, onChange, label }: { value: Size; onChange: (s: Siz
   );
 }
 
+// line height, as a multiple of font size, and the space between line 1 and line 2
+const lead = 1.12;
+const gap = 8;
+
 export function BagDesigner() {
   const [style, setStyle] = useState<BagStyle>("wcut");
   const [fabric, setFabric] = useState({ hex: fabrics[0].hex, name: fabrics[0].name });
@@ -203,33 +207,73 @@ export function BagDesigner() {
 
   const f = fonts.find((x) => x.id === font)!;
   const area = printArea[style];
+  const logoH = logo ? Math.min(area.h * 0.4, 60) : 0;
 
-  // Fit each text line to the printable panel: measure it at its chosen size,
-  // then shrink it if it is wider than the panel (with a small side margin).
-  const measure1 = useRef<SVGTextElement>(null);
-  const measure2 = useRef<SVGTextElement>(null);
-  const [fit, setFit] = useState({ s1: sizes[size1] as number, s2: sizes[size2] as number });
+  // Lay the text out on the printable panel at the chosen sizes. Line 1 stays
+  // on one row and shrinks to fit the width; line 2 wraps onto more rows, and
+  // shrinks only when one word is too wide. Both shrink if the block is too tall.
+  const measureRef = useRef<SVGTextElement>(null);
+  const [fit, setFit] = useState<{ r1: string[]; s1: number; r2: string[]; s2: number }>({
+    r1: [line1.slice(0, 22)],
+    s1: sizes[size1],
+    r2: [line2.slice(0, 30)],
+    s2: sizes[size2],
+  });
   useLayoutEffect(() => {
     const maxW = area.w * 0.86;
-    const fitTo = (el: SVGTextElement | null, base: number) => {
-      const w = el?.getComputedTextLength() ?? 0;
-      return w > maxW ? Math.max(6, (base * maxW) / w) : base;
+    const el = measureRef.current;
+    const width = (str: string, size: number) => {
+      if (!el) return 0;
+      el.textContent = str;
+      el.setAttribute("font-size", String(size));
+      return el.getComputedTextLength();
     };
-    const apply = () => setFit({ s1: fitTo(measure1.current, sizes[size1]), s2: fitTo(measure2.current, sizes[size2]) });
+    // the headline stays on one row and shrinks to fit the panel width
+    const single = (text: string, base: number) => {
+      const t = text.trim();
+      if (!t) return { rows: [] as string[], size: base };
+      const w = width(t, base);
+      return { rows: [t], size: w > maxW ? Math.max(6, (base * maxW) / w) : base };
+    };
+    const wrap = (text: string, base: number) => {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return { rows: [] as string[], size: base };
+      const widest = Math.max(...words.map((w) => width(w, base)));
+      const size = widest > maxW ? Math.max(6, (base * maxW) / widest) : base;
+      const rows: string[] = [];
+      let row = "";
+      for (const w of words) {
+        const next = row ? `${row} ${w}` : w;
+        if (row && width(next, size) > maxW) {
+          rows.push(row);
+          row = w;
+        } else row = next;
+      }
+      rows.push(row);
+      return { rows, size };
+    };
+    const apply = () => {
+      const a = single(line1.slice(0, 22), sizes[size1]);
+      const b = wrap(line2.slice(0, 30), sizes[size2]);
+      // keep the whole block inside the panel height
+      const textH = a.rows.length * a.size * lead + b.rows.length * b.size * lead + (a.rows.length && b.rows.length ? gap : 0);
+      const room = area.h * 0.92 - logoH - (logoH ? 14 : 0);
+      const k = textH > room ? room / textH : 1;
+      setFit({ r1: a.rows, s1: a.size * k, r2: b.rows, s2: b.size * k });
+    };
     apply();
     // re-measure once web fonts finish loading, since widths change
     document.fonts?.ready.then(apply);
-  }, [line1, line2, size1, size2, font, style, area.w]);
+  }, [line1, line2, size1, size2, font, style, area.w, area.h, logoH]);
 
   // Centre the logo and text block vertically on the panel.
-  const logoH = logo ? Math.min(area.h * 0.4, 60) : 0;
-  const gap = 8;
-  const s1 = line1 ? fit.s1 : 0;
-  const s2 = line2 ? fit.s2 : 0;
-  const blockH = logoH + (logo && (line1 || line2) ? 14 : 0) + s1 + (line1 && line2 ? gap : 0) + s2;
+  const h1 = fit.r1.length * fit.s1 * lead;
+  const h2 = fit.r2.length * fit.s2 * lead;
+  const hasText = h1 > 0 || h2 > 0;
+  const blockH = logoH + (logo && hasText ? 14 : 0) + h1 + (h1 && h2 ? gap : 0) + h2;
   const blockTop = area.y + (area.h - blockH) / 2;
-  const line1Base = blockTop + logoH + (logo && line1 ? 14 : 0) + s1 * 0.82;
-  const line2Base = blockTop + logoH + (logo && (line1 || line2) ? 14 : 0) + s1 + (line1 ? gap : 0) + s2 * 0.82;
+  const top1 = blockTop + logoH + (logo && hasText ? 14 : 0);
+  const top2 = top1 + h1 + (h1 ? gap : 0);
   const cx = area.x + area.w / 2;
   const styleLabel = styles.find((s) => s.id === style)!.label;
 
@@ -283,13 +327,8 @@ export function BagDesigner() {
                     </motion.g>
                   </AnimatePresence>
                   <g fill={ink.hex} style={{ fontFamily: f.family, fontWeight: f.weight, fontStyle: f.style, fontVariationSettings: `"wdth" ${f.wdth}` }} textAnchor="middle">
-                    {/* invisible copies at the chosen size, used only to measure width */}
-                    <text ref={measure1} x={cx} y={-100} fontSize={sizes[size1]} visibility="hidden" aria-hidden>
-                      {line1.slice(0, 22)}
-                    </text>
-                    <text ref={measure2} x={cx} y={-100} fontSize={sizes[size2]} visibility="hidden" aria-hidden>
-                      {line2.slice(0, 30)}
-                    </text>
+                    {/* invisible text used only to measure widths */}
+                    <text ref={measureRef} x={cx} y={-100} visibility="hidden" aria-hidden />
                     {logo ? (
                       <image
                         href={logo.url}
@@ -300,16 +339,20 @@ export function BagDesigner() {
                         preserveAspectRatio="xMidYMid meet"
                       />
                     ) : null}
-                    {line1 ? (
-                      <text x={cx} y={line1Base} fontSize={fit.s1}>
-                        {line1.slice(0, 22)}
-                      </text>
-                    ) : null}
-                    {line2 ? (
-                      <text x={cx} y={line2Base} fontSize={fit.s2}>
-                        {line2.slice(0, 30)}
-                      </text>
-                    ) : null}
+                    {[
+                      { rows: fit.r1, size: fit.s1, top: top1 },
+                      { rows: fit.r2, size: fit.s2, top: top2 },
+                    ].map(({ rows, size, top }, i) =>
+                      rows.length ? (
+                        <text key={i} fontSize={size}>
+                          {rows.map((row, j) => (
+                            <tspan key={j} x={cx} y={top + size * (lead * j + 0.86)}>
+                              {row}
+                            </tspan>
+                          ))}
+                        </text>
+                      ) : null,
+                    )}
                   </g>
                 </svg>
                 <figcaption className="relative flex flex-wrap items-center justify-between gap-2 px-6 pb-5 text-sm text-ink-soft">
